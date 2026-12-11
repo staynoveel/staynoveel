@@ -159,6 +159,48 @@ def orb(u, cx, cy, r, begin, ring=True):
             f'{body}</g></g>')
 
 
+def medal(u, cx, top, my, begin, r=42):
+    """Cute gold medal on a two-tone ribbon, hanging from y=top and swinging gently."""
+    # gradients
+    g = [f'<defs><radialGradient id="gold{u}" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF6D6"/>'
+         f'<stop offset="0.35" stop-color="#FFD873"/><stop offset="0.75" stop-color="#E9A93A"/><stop offset="1" stop-color="#B87418"/></radialGradient>'
+         f'<linearGradient id="goldRim{u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs>']
+    sw = 15  # ribbon strip width
+    rb = my - r + 6
+    # ribbon: two strips crossing into a V
+    g.append(f'<polygon points="{cx - 30},{top} {cx - 30 + sw},{top} {cx + 7},{rb} {cx - 8},{rb}" fill="{VIO}"/>'
+             f'<polygon points="{cx + 30 - sw},{top} {cx + 30},{top} {cx + 8},{rb} {cx - 7},{rb}" fill="{PNK}"/>'
+             f'<polygon points="{cx - 30 + 5},{top} {cx - 30 + 9},{top} {cx + 1},{rb} {cx - 3},{rb}" fill="#fff" fill-opacity="0.35"/>'
+             f'<polygon points="{cx + 30 - 9},{top} {cx + 30 - 5},{top} {cx + 3},{rb} {cx - 1},{rb}" fill="#fff" fill-opacity="0.35"/>')
+    # little loop
+    g.append(f'<circle cx="{cx}" cy="{rb}" r="6" fill="none" stroke="url(#goldRim{u})" stroke-width="3"/>')
+    # scalloped rim
+    n, rr = 16, r + 4
+    pts = []
+    for i in range(n * 2):
+        a = math.pi * i / n
+        rad = rr if i % 2 == 0 else r
+        pts.append(f"{cx + rad * math.sin(a):.1f},{my - rad * math.cos(a):.1f}")
+    g.append(f'<polygon points="{" ".join(pts)}" fill="url(#goldRim{u})" stroke-linejoin="round"/>')
+    g.append(f'<circle cx="{cx}" cy="{my}" r="{r - 3}" fill="url(#gold{u})"/>'
+             f'<circle cx="{cx}" cy="{my}" r="{r - 9}" fill="none" stroke="#9A5E0E" stroke-opacity="0.45" stroke-dasharray="2 3"/>'
+             f'<ellipse cx="{cx - 13}" cy="{my - 20}" rx="11" ry="5" fill="#fff" opacity="0.7" transform="rotate(-30 {cx - 13} {my - 20})"/>')
+    # info on the medal
+    tc = "#6B3F06"
+    g.append(f'<text x="{cx}" y="{my - 12}" text-anchor="middle" font-family="{SANS}" font-size="11" fill="{tc}">✦</text>'
+             f'<text x="{cx}" y="{my + 5}" text-anchor="middle" font-family="{SANS}" font-weight="800" font-size="17" letter-spacing="0.5" fill="{tc}">GOLD</text>'
+             f'<text x="{cx}" y="{my + 18}" text-anchor="middle" font-family="{MONO}" font-size="7.5" letter-spacing="1" fill="{tc}">INNOVERSE</text>'
+             f'<text x="{cx}" y="{my + 28}" text-anchor="middle" font-family="{MONO}" font-size="7.5" letter-spacing="1" fill="{tc}">2026</text>')
+    # sparkles
+    for (sx, sy, d) in [(cx + r + 8, my - 22, 0), (cx - r - 6, my + 14, 0.9), (cx + r - 2, my + 30, 1.7)]:
+        g.append(f'<path d="M{sx},{sy - 5} L{sx + 1.3},{sy - 1.3} L{sx + 5},{sy} L{sx + 1.3},{sy + 1.3} L{sx},{sy + 5} L{sx - 1.3},{sy + 1.3} L{sx - 5},{sy} L{sx - 1.3},{sy - 1.3} Z" fill="#FFE9A8" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="{begin + d}s" repeatCount="indefinite"/></path>')
+    # drop in from above, then swing about the hanging point
+    return (f'<g><animateTransform attributeName="transform" type="translate" from="0 -{my - top + r + 20}" to="0 0" begin="{begin}s" dur="1.1s" fill="freeze" calcMode="spline" keySplines="0.34 1.56 0.64 1" keyTimes="0;1"/>'
+            f'<g><animateTransform attributeName="transform" type="rotate" values="-4 {cx} {top};4 {cx} {top};-4 {cx} {top}" dur="3.2s" repeatCount="indefinite" {SINE}/>'
+            + "".join(g) + '</g></g>')
+
+
 def ticker(y, W, text, dur, col=MUTE, size=12.5):
     t = "".join(f'<text x="{x}" y="{y}" textLength="{W}" lengthAdjust="spacing" xml:space="preserve" font-family="{MONO}" font-size="{size}" letter-spacing="2" fill="{col}">{text}</text>' for x in (0, W))
     return f'<g>{t}<animateTransform attributeName="transform" type="translate" from="0 0" to="-{W} 0" dur="{dur}s" repeatCount="indefinite"/></g>'
@@ -229,12 +271,12 @@ def hero(u="h"):
              f'<rect x="448" y="{py + 112}" width="0" height="2" rx="1" fill="url(#iridStroke{u})"><animate attributeName="width" values="0;304" dur="{per}s" begin="3s" repeatCount="indefinite"/></rect>'
              + label(448, py + 140, "CYCLING — 3 TRACKS", MUTE, size=10.5) + '</g>')
 
-    # recently panel — understated, text only
+    # recently panel — text left, a little medal hanging from the panel's top edge
     s.append(f'<g opacity="0">{fade(2.4, 0.9, 24)}{glass(800, py, 352, ph, u)}' + label(824, py + 34, "03 — RECENTLY", PNK)
              + f'<text x="824" y="{py + 76}" font-family="{SANS}" font-size="23" font-weight="700" letter-spacing="-0.3" fill="{INK}">Innoverse 2026</text>'
-             f'<text x="824" y="{py + 100}" font-family="{SANS}" font-size="15" fill="{MUTE}">International innovation competition</text>'
-             + f'<rect x="824" y="{py + 112}" width="304" height="1" fill="#fff" fill-opacity="0.1"/>'
-             + label(824, py + 140, "GOLD MEDAL", MUTE, size=10.5) + '</g>')
+             f'<text x="824" y="{py + 102}" font-family="{SANS}" font-size="15" fill="{MUTE}">International</text>'
+             f'<text x="824" y="{py + 122}" font-family="{SANS}" font-size="15" fill="{MUTE}">innovation competition</text>'
+             + medal(u, 1076, py, py + 104, 2.9) + '</g>')
 
     s.append(f'<line x1="0" y1="684" x2="{W}" y2="684" stroke="#fff" stroke-opacity="0.08"/>')
     s.append(ticker(707, W, "COMPUTER VISION  ◆  INTELLIGENT SYSTEMS  ◆  MACHINE LEARNING  ◆  INTERFACE DESIGN  ◆  ENGINEERING  ◆  ", 34))
