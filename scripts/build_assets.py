@@ -229,16 +229,12 @@ def hero(u="h"):
              f'<rect x="448" y="{py + 112}" width="0" height="2" rx="1" fill="url(#iridStroke{u})"><animate attributeName="width" values="0;304" dur="{per}s" begin="3s" repeatCount="indefinite"/></rect>'
              + label(448, py + 140, "CYCLING — 3 TRACKS", MUTE, size=10.5) + '</g>')
 
-    # highlight panel with mini medal
-    mx, my = 1088, py + 84
-    s.append(f'<g opacity="0">{fade(2.4, 0.9, 24)}{glass(800, py, 352, ph, u)}' + label(824, py + 34, "03 — HIGHLIGHT", PNK)
-             + f'<text x="824" y="{py + 76}" font-family="{SANS}" font-size="23" font-weight="700" letter-spacing="-0.3" fill="{INK}">Gold Medal</text>'
-             f'<text x="824" y="{py + 104}" font-family="{SANS}" font-size="16" fill="{MUTE}">Innoverse 2026</text>'
-             f'<text x="824" y="{py + 126}" font-family="{SANS}" font-size="16" fill="{MUTE}">International innovation</text>'
-             f'<circle cx="{mx}" cy="{my}" r="34" fill="url(#orb{u})"/><circle cx="{mx}" cy="{my}" r="34" fill="url(#orbIrid{u})" style="mix-blend-mode:screen"/>'
-             f'<g><circle cx="{mx}" cy="{my}" r="44" fill="none" stroke="url(#iridStroke{u})" stroke-width="2" stroke-dasharray="40 20"/>'
-             f'<animateTransform attributeName="transform" type="rotate" from="0 {mx} {my}" to="360 {mx} {my}" dur="8s" repeatCount="indefinite"/></g>'
-             f'<text x="{mx}" y="{my + 6}" text-anchor="middle" font-family="{SANS}" font-weight="800" font-size="17" fill="#0A0A10">AU</text></g>')
+    # recently panel — understated, text only
+    s.append(f'<g opacity="0">{fade(2.4, 0.9, 24)}{glass(800, py, 352, ph, u)}' + label(824, py + 34, "03 — RECENTLY", PNK)
+             + f'<text x="824" y="{py + 76}" font-family="{SANS}" font-size="23" font-weight="700" letter-spacing="-0.3" fill="{INK}">Innoverse 2026</text>'
+             f'<text x="824" y="{py + 100}" font-family="{SANS}" font-size="15" fill="{MUTE}">International innovation competition</text>'
+             + f'<rect x="824" y="{py + 112}" width="304" height="1" fill="#fff" fill-opacity="0.1"/>'
+             + label(824, py + 140, "GOLD MEDAL", MUTE, size=10.5) + '</g>')
 
     s.append(f'<line x1="0" y1="684" x2="{W}" y2="684" stroke="#fff" stroke-opacity="0.08"/>')
     s.append(ticker(707, W, "COMPUTER VISION  ◆  INTELLIGENT SYSTEMS  ◆  MACHINE LEARNING  ◆  INTERFACE DESIGN  ◆  ENGINEERING  ◆  ", 34))
@@ -352,26 +348,9 @@ def stack(u="s"):
     return "".join(s)
 
 
-# ======================================================== AWARD
-def award(u="a"):
-    W, H = 1200, 320
-    s = [open_svg(W, H, "Gold Medal — Innoverse 2026", u)]
-    s.append(aurora(u, [(300, 260, 360, 140, PNK, 0.28, 80, -20, 22), (900, 60, 320, 140, VIO, 0.35, -60, 30, 26)]))
-    s.append(f'<g opacity="0">{fade(0.2)}' + label(48, 56, "SECTION 04 — RECOGNITION", PNK) + '</g>')
-    size = fit(BLACK, "GOLD", 470, -0.02)
-    d, bb, _ = outline(BLACK, "GOLD", size, 44, 276, -0.02)
-    s.append(chrome_word(d, bb, u, 0.4, glitch=False))
-    s.append(f'<g opacity="0">{fade(1.2)}' + label(600, 150, "AWARD 01 — 2026", MUTE)
-             + f'<text x="600" y="200" font-family="{SANS}" font-size="44" font-weight="800" letter-spacing="-1" fill="{INK}">Innoverse 2026</text>'
-             f'<text x="600" y="236" font-family="{SANS}" font-size="18" fill="{MUTE}">Gold Medal · International innovation competition</text></g>')
-    s.append(orb(u, 1070, 170, 58, 1.0))
-    s.append(close_svg(W, H, u))
-    return "".join(s)
-
-
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "assets"
     os.makedirs(out, exist_ok=True)
-    for name, fn in (("hero", hero), ("work", work), ("stack", stack), ("award", award)):
+    for name, fn in (("hero", hero), ("work", work), ("stack", stack)):
         open(os.path.join(out, f"{name}.svg"), "w", encoding="utf-8").write(fn())
     print("ok")

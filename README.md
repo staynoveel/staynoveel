@@ -15,7 +15,3 @@ I work where **artificial intelligence** meets **interface design** — building
 <br>
 
 <img src="./assets/stack.svg" alt="Toolkit — Python, TypeScript, C++, PyTorch, TensorFlow, OpenCV, Ultralytics, Hugging Face, React, Next.js, Three.js, FastAPI, Django, PostgreSQL, Docker, Figma" width="100%">
-
-<br>
-
-<img src="./assets/award.svg" alt="Gold Medal — Innoverse 2026" width="100%">
