@@ -1,16 +1,21 @@
-## Hi there 👋
+<img src="./assets/hero.svg" alt="Elena Alimirzade Kargar — AI engineer in the making. Computer vision, intelligent systems, interface design." width="100%">
 
-<!--
-**staynoveel/staynoveel** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<br>
 
-Here are some ideas to get you started:
+I work where **artificial intelligence** meets **interface design** — building systems that perceive and predict, and giving them interfaces people actually want to use. Writing code since 2019.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<br>
+
+<img src="./assets/work.svg" alt="Selected work — NEXUS, a crisis-management command centre (Innoverse 2026, Team SMA-W1), and RoadSense X, AI road-scene analysis with trajectory forecasting." width="100%">
+
+<p>
+  <a href="https://github.com/staynoveel/SMA-W1_Nexus"><b>→ NEXUS repository</b></a>
+</p>
+
+<br>
+
+<img src="./assets/stack.svg" alt="Toolkit — Python, TypeScript, C++, PyTorch, TensorFlow, OpenCV, Ultralytics, Hugging Face, React, Next.js, Three.js, FastAPI, Django, PostgreSQL, Docker, Figma" width="100%">
+
+<br>
+
+<img src="./assets/award.svg" alt="Gold Medal — Innoverse 2026" width="100%">
